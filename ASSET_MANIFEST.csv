@@ -1,0 +1,13 @@
+provider,pack,local_path,format,license,used_by_default,source
+Kenney,City Kit Roads,assets/kenney/roads,GLB,CC0,no,https://kenney.nl/assets/city-kit-roads
+Kenney,City Kit Commercial,assets/kenney/commercial,GLB,CC0,procedural fallback library,https://kenney.nl/assets/city-kit-commercial
+Kenney,City Kit Suburban,assets/kenney/suburban,GLB,CC0,no,https://kenney.nl/assets/city-kit-suburban
+Kenney,Car Kit,assets/kenney/vehicles,GLB,CC0,yes,https://kenney.nl/assets/car-kit
+Kenney,Blocky Characters,assets/kenney/characters,GLB,CC0,yes,https://kenney.nl/assets/blocky-characters
+RGS_Dev,Free 3D Modular Game Assets for Prototyping,assets/itch/rgsdev-modular-cc0,FBX,CC0,no,https://rgsdev.itch.io/free-3d-modular-low-poly-assets-for-prototyping-by-rgsdev
+Three.js,Three.js r160,vendor/three,JavaScript,MIT,yes,https://threejs.org/
+Fab,Optional manually acquired packs,assets/fab,mixed,listing-specific,no,see assets/fab/README.md
+Project,Procedural bus and bus stop,js/scene.js,Three.js geometry,project code,yes,local
+Project,Procedural bikes and e-bikes,js/scene.js,Three.js geometry,project code,yes,local
+Project,Procedural stroller and dog,js/scene.js,Three.js geometry,project code,yes,local
+Project,Traffic signals and streetlights,js/scene.js,Three.js geometry,project code,yes,local

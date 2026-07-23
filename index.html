@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive comparison of hardened and sign-only intersection daylighting in New York City.">
+  <title>NYC Daylighting Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#controls">Skip to controls</a>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">NYC STREET-SAFETY DIGITAL TWIN</p>
+      <h1>NYC Daylighting Lab</h1>
+      <p class="subtitle">Compare what drivers and pedestrians can see at hardened and sign-only corners.</p>
+    </div>
+    <div class="header-actions">
+      <span id="data-status" class="status-chip pending" role="status">Loading data…</span>
+      <a class="button ghost" href="./report.html">Research &amp; proposal</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-grid" aria-labelledby="simulation-heading">
+      <div class="scene-shell">
+        <div class="scene-heading">
+          <div>
+            <p class="section-kicker">FOUR-SITE CONTROLLED SCENARIO</p>
+            <h2 id="simulation-heading">Same demand. Three mitigation conditions.</h2>
+          </div>
+          <div class="legend" aria-label="Scene legend">
+            <span><i class="dot hardened"></i> Hardened</span>
+            <span><i class="dot sign"></i> Sign-only</span>
+            <span><i class="dot none"></i> No mitigation</span>
+            <span><i class="dot blocked"></i> Blocked sightline</span>
+          </div>
+        </div>
+
+        <div id="scene-container" class="scene-container" role="img" aria-describedby="scene-description">
+          <div class="scene-label site-a">
+            <span>A</span>
+            <div><strong>Hardened daylighting</strong><small>Planters + bollards</small></div>
+          </div>
+          <div class="scene-label site-b">
+            <span>B</span>
+            <div><strong>Sign-only daylighting</strong><small>Compliance dependent</small></div>
+          </div>
+          <div class="scene-label site-c">
+            <span>C</span>
+            <div><strong>No mitigation</strong><small>Untreated control 1</small></div>
+          </div>
+          <div class="scene-label site-d">
+            <span>D</span>
+            <div><strong>No mitigation</strong><small>Untreated control 2</small></div>
+          </div>
+          <div class="scene-hud">
+            <span>Drag to orbit</span>
+            <span>Scroll to zoom</span>
+            <span id="time-status">06:00 · DAY</span>
+          </div>
+          <div id="loading" class="loading-card">
+            <div class="loader"></div>
+            <strong>Building four comparison sites</strong>
+            <span id="loading-message">Preparing the simulation…</span>
+          </div>
+        </div>
+        <p id="scene-description" class="sr-only">
+          An isometric Three.js scene displays four equivalent NYC-style intersections:
+          one hardened, one sign-only, and two untreated control sites.
+          A one-way avenue carries a bike lane, floating parking, two travel lanes, buses, e-bikes,
+          signal-aware pedestrians, and parked cars that occasionally enter or leave a space.
+        </p>
+
+        <div class="metric-strip" aria-label="Live simulation metrics">
+          <article>
+            <span>Blocked sightlines</span>
+            <strong id="metric-blocked">0</strong>
+          </article>
+          <article>
+            <span>Near-miss signals</span>
+            <strong id="metric-conflicts">0</strong>
+          </article>
+          <article>
+            <span>Mean detection distance</span>
+            <strong id="metric-distance">18.0 m</strong>
+          </article>
+          <article>
+            <span>Simulated crossings</span>
+            <strong id="metric-crossings">0</strong>
+          </article>
+          <article>
+            <span>Parking maneuvers</span>
+            <strong id="metric-parking">0</strong>
+          </article>
+          <article>
+            <span>Bike / e-bike trips</span>
+            <strong id="metric-bikes">0</strong>
+          </article>
+        </div>
+
+        <section class="treatment-comparison" aria-labelledby="treatment-comparison-heading">
+          <div>
+            <p class="section-kicker">LIVE TREATMENT COMPARISON</p>
+            <h3 id="treatment-comparison-heading">Modeled safety indicators</h3>
+            <p>All sites receive the same demand. Crash-risk values are scenario indices—not observed accident counts.</p>
+          </div>
+          <div class="comparison-table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">Condition</th>
+                  <th scope="col">Near misses</th>
+                  <th scope="col">Blocked views</th>
+                  <th scope="col">Detection</th>
+                  <th scope="col">Crash-risk index</th>
+                  <th scope="col">Reported crashes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-treatment="hardened">
+                  <th scope="row">Hardened</th>
+                  <td id="compare-hardened-near">0</td>
+                  <td id="compare-hardened-blocked">0</td>
+                  <td id="compare-hardened-distance">22.0 m</td>
+                  <td id="compare-hardened-risk">—</td>
+                  <td>Not treatment-linked</td>
+                </tr>
+                <tr data-treatment="sign">
+                  <th scope="row">Sign-only</th>
+                  <td id="compare-sign-near">0</td>
+                  <td id="compare-sign-blocked">0</td>
+                  <td id="compare-sign-distance">13.5 m</td>
+                  <td id="compare-sign-risk">—</td>
+                  <td>Not treatment-linked</td>
+                </tr>
+                <tr data-treatment="none">
+                  <th scope="row">No mitigation (2-site mean)</th>
+                  <td id="compare-none-near">0</td>
+                  <td id="compare-none-blocked">0</td>
+                  <td id="compare-none-distance">8.5 m</td>
+                  <td id="compare-none-risk">100</td>
+                  <td>Not treatment-linked</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine-print">NYC Open Data crash records do not identify whether each corner was hardened, sign-only, or untreated. A valid accident comparison requires verified treatment coordinates and installation dates.</p>
+        </section>
+      </div>
+
+      <aside id="controls" class="control-panel" aria-label="Simulation controls">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">CONTROLS</p>
+            <h2>Stress the corner</h2>
+          </div>
+          <button id="reset-camera" class="icon-button" type="button" title="Reset isometric view" aria-label="Reset isometric view">⌂</button>
+        </div>
+
+        <div class="button-row">
+          <button id="play-toggle" class="button primary" type="button">Pause</button>
+          <button id="reset-sim" class="button secondary" type="button">Reset</button>
+        </div>
+
+        <label class="select-label" for="preset">Scenario preset</label>
+        <select id="preset">
+          <option value="weekday">Normal weekday</option>
+          <option value="school">School arrival</option>
+          <option value="rush">Rush hour</option>
+          <option value="truck">High truck traffic</option>
+          <option value="delivery">Illegal delivery parking</option>
+          <option value="rain">Rainy conditions</option>
+        </select>
+
+        <div class="slider-group">
+          <label for="vehicle-volume"><span>Vehicle volume</span><output id="vehicle-volume-value">55%</output></label>
+          <input id="vehicle-volume" type="range" min="10" max="100" value="55">
+        </div>
+        <div class="slider-group">
+          <label for="pedestrian-volume"><span>Pedestrian volume</span><output id="pedestrian-volume-value">60%</output></label>
+          <input id="pedestrian-volume" type="range" min="10" max="100" value="60">
+        </div>
+        <div class="slider-group">
+          <label for="truck-share"><span>Truck share</span><output id="truck-share-value">18%</output></label>
+          <input id="truck-share" type="range" min="0" max="50" value="18">
+        </div>
+        <div class="slider-group">
+          <label for="parking-risk"><span>Illegal-parking risk</span><output id="parking-risk-value">55%</output></label>
+          <input id="parking-risk" type="range" min="0" max="100" value="55">
+        </div>
+        <div class="slider-group">
+          <label for="turn-speed"><span>Turning speed</span><output id="turn-speed-value">15 mph</output></label>
+          <input id="turn-speed" type="range" min="5" max="25" value="15">
+        </div>
+        <div class="slider-group">
+          <label for="yielding"><span>Driver yielding</span><output id="yielding-value">78%</output></label>
+          <input id="yielding" type="range" min="30" max="100" value="78">
+        </div>
+
+        <div class="switch-list">
+          <label><input id="show-sightlines" type="checkbox" checked><span>Show sightlines</span></label>
+          <label><input id="auto-rotate" type="checkbox"><span>Auto-rotate camera</span></label>
+          <label><input id="day-night-cycle" type="checkbox" checked><span>Cycle day and night</span></label>
+          <label><input id="reduced-motion" type="checkbox"><span>Reduce motion</span></label>
+        </div>
+
+        <label class="select-label" for="time-scale">Day/night cycle speed</label>
+        <select id="time-scale">
+          <option value="0.5">Slow</option>
+          <option value="1" selected>Normal — 90 seconds/day</option>
+          <option value="2">Fast</option>
+        </select>
+
+        <div class="experiment-card">
+          <div>
+            <p class="section-kicker">MONTE CARLO</p>
+            <h3>Run a paired experiment</h3>
+            <p>Each treatment receives the same seeded traffic demand.</p>
+          </div>
+          <label for="trial-count">Trials</label>
+          <select id="trial-count">
+            <option value="100">100</option>
+            <option value="500">500</option>
+            <option value="1000">1,000</option>
+          </select>
+          <button id="run-experiment" class="button accent" type="button">Run comparison</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">EVIDENCE LAYERS</p>
+          <h2 id="results-heading">Observed data ≠ published evidence ≠ simulation</h2>
+          <p>Keeping the layers separate is the difference between a model and a magic trick.</p>
+        </div>
+      </div>
+
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <div class="card-label">NYC OPEN DATA</div>
+          <h3>Reported collision factors</h3>
+          <p id="data-period">Attempting a bounded query of NYPD-reported crashes.</p>
+          <div id="factor-chart" class="bar-chart" aria-label="Top reported collision factors"></div>
+          <div class="card-footer">
+            <span id="data-mode">Live query pending</span>
+            <a href="https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95" target="_blank" rel="noreferrer">Dataset ↗</a>
+          </div>
+        </article>
+
+        <article class="evidence-card study-card">
+          <div class="card-label">NYC DOT 2025 STUDY</div>
+          <h3>Published pedestrian-injury estimate</h3>
+          <div class="study-visual">
+            <div class="study-number">−0.14</div>
+            <div>
+              <strong>injuries per intersection-year</strong>
+              <span>Hardened daylighting estimate, p = 0.01</span>
+            </div>
+          </div>
+          <div class="comparison-row">
+            <span>Sign-only</span>
+            <div><i style="width: 4%"></i></div>
+            <strong>No significant effect</strong>
+          </div>
+          <div class="comparison-row">
+            <span>Hardened</span>
+            <div><i style="width: 42%"></i></div>
+            <strong>Significant benefit</strong>
+          </div>
+          <p class="fine-print">Published findings are benchmarks, not probabilities used to animate crashes.</p>
+          <div class="card-footer">
+            <span>Before/after study</span>
+            <a href="https://www.nyc.gov/html/dot/downloads/pdf/daylighting-and-street-safety.pdf" target="_blank" rel="noreferrer">Report ↗</a>
+          </div>
+        </article>
+
+        <article class="evidence-card experiment-results">
+          <div class="card-label">SIMULATION OUTPUT</div>
+          <h3>Paired conflict comparison</h3>
+          <div id="experiment-empty" class="empty-state">
+            <span>◎</span>
+            <p>Run the paired experiment to compare modeled conflict signals.</p>
+          </div>
+          <div id="experiment-output" hidden>
+            <div class="result-big">
+              <span>Modeled reduction vs no mitigation</span>
+              <strong id="result-reduction">—</strong>
+            </div>
+            <div class="result-pair">
+              <div><span>Hardened</span><strong id="result-hardened">—</strong></div>
+              <div><span>Sign-only</span><strong id="result-sign">—</strong></div>
+              <div><span>No mitigation</span><strong id="result-none">—</strong></div>
+            </div>
+            <p id="result-ci" class="fine-print"></p>
+          </div>
+          <div class="card-footer">
+            <span>Conflicts per 1,000 crossings</span>
+            <a href="./METHODOLOGY.md">Methodology</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="proposal-banner" aria-labelledby="proposal-heading">
+      <div>
+        <p class="section-kicker">POLICY IDEA</p>
+        <h2 id="proposal-heading">Targeted Hardened Daylighting Plus</h2>
+        <p>Prioritize physical corner protection where injury history, truck turns, pedestrian demand, illegal parking, and vulnerable destinations overlap—then pair it with turn calming and measure what changes.</p>
+      </div>
+      <a class="button light" href="./report.html">Read the full write-up</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>Built as an educational model. No simulated result is a prediction of actual injuries.</span>
+    <span>Three.js · Kenney CC0 · RGS_Dev CC0 · NYC Open Data</span>
+  </footer>
+
+  <noscript>This application requires JavaScript to render its interactive 3D comparison.</noscript>
+  <script>
+    window.addEventListener("error", function (event) {
+      var loadingMessage = document.querySelector("#loading-message");
+      if (loadingMessage && event.message) {
+        loadingMessage.textContent = "Startup error: " + event.message;
+      }
+    });
+    window.addEventListener("unhandledrejection", function (event) {
+      var loadingMessage = document.querySelector("#loading-message");
+      var reason = event.reason && event.reason.message ? event.reason.message : String(event.reason || "Unknown module error");
+      if (loadingMessage) {
+        loadingMessage.textContent = "Startup error: " + reason;
+      }
+    });
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

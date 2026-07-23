@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research & Proposal | NYC Daylighting Lab</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="report-page">
+  <header class="topbar compact">
+    <div>
+      <p class="eyebrow">NYC DAYLIGHTING LAB</p>
+      <h1>Research &amp; Policy Proposal</h1>
+    </div>
+    <a class="button ghost" href="./index.html">← Back to simulation</a>
+  </header>
+
+  <main class="report-layout">
+    <nav class="report-nav" aria-label="Report sections">
+      <strong>Contents</strong>
+      <a href="#summary">Executive summary</a>
+      <a href="#question">Research question</a>
+      <a href="#data">Data and methods</a>
+      <a href="#findings">Evidence</a>
+      <a href="#proposal">Policy idea</a>
+      <a href="#evaluation">Evaluation plan</a>
+      <a href="#limitations">Limitations</a>
+      <a href="#references">References</a>
+    </nav>
+
+    <article class="report">
+      <section id="summary">
+        <p class="section-kicker">EXECUTIVE SUMMARY</p>
+        <h2>Daylighting works through visibility—but paint and signs cannot physically stop a truck.</h2>
+        <p class="lead">This project compares two modeled NYC intersections that receive identical traffic and pedestrian demand. One protects the corner with planters and bollards; the other relies on signs and voluntary compliance.</p>
+        <p>The application combines an animated mechanism model, a bounded query of NYC Open Data collision records, and published evidence from NYC DOT. These are intentionally presented as separate evidence layers. The simulation explores how illegal parking, vehicle size, turning speed, and yielding behavior can alter sightlines and conflict indicators. It does not predict crashes or prove that a design caused a real-world outcome.</p>
+      </section>
+
+      <section id="question">
+        <p class="section-kicker">RESEARCH QUESTION</p>
+        <h2>What conditions make daylighting most useful?</h2>
+        <p>How do physical protection, corner parking, turning behavior, traffic composition, pedestrian activity, and visibility affect potential pedestrian–vehicle conflicts at NYC intersections?</p>
+        <div class="callout">
+          <strong>Working hypothesis</strong>
+          <p>Hardened daylighting should produce more reliable sightline improvements than sign-only treatment because it reduces noncompliance and prevents large vehicles from occupying the visibility triangle.</p>
+        </div>
+      </section>
+
+      <section id="data">
+        <p class="section-kicker">DATA &amp; METHODS</p>
+        <h2>Three layers, three different claims</h2>
+        <div class="method-grid">
+          <div><span>01</span><h3>Observed data</h3><p>NYPD-reported motor-vehicle collisions from NYC Open Data are summarized by reported contributing factor. These records describe patterns; they do not identify a daylighting effect by themselves.</p></div>
+          <div><span>02</span><h3>Published evidence</h3><p>The January 2025 NYC DOT study supplies treatment-specific before/after estimates and limitations. Its estimates remain separate from the animation.</p></div>
+          <div><span>03</span><h3>Simulation</h3><p>Paired seeded trials apply the same modeled demand to both treatments and compare blocked sightlines and conflict signals under stated assumptions.</p></div>
+        </div>
+      </section>
+
+      <section id="findings">
+        <p class="section-kicker">EVIDENCE</p>
+        <h2>Physical treatment had the stronger published result.</h2>
+        <p>NYC DOT reported that hardened daylighting was associated with an estimated reduction of 0.14 pedestrian injuries per intersection-year in its before/after analysis, with p = 0.01. Sign-only daylighting did not show a statistically significant pedestrian-injury effect. Neckdowns showed a larger estimated reduction, but the relevant sample was much smaller.</p>
+        <p>The project’s model illustrates a plausible mechanism for the difference: a sign communicates a rule, while a planter or barrier changes what a vehicle can physically do. That mechanism is educational evidence—not an independent causal estimate.</p>
+      </section>
+
+      <section id="proposal">
+        <p class="section-kicker">POLICY IDEA</p>
+        <h2>Targeted Hardened Daylighting Plus</h2>
+        <p>NYC should prioritize hardened corner protection at intersections where multiple risk signals overlap, instead of treating every intersection as interchangeable.</p>
+        <ul class="check-list">
+          <li>Documented pedestrian or cyclist injury history</li>
+          <li>Frequent turning conflicts or high turning speeds</li>
+          <li>High pedestrian demand near schools, senior centers, parks, or transit</li>
+          <li>Truck routes or frequent delivery turns</li>
+          <li>Recurring illegal corner parking or loading</li>
+          <li>Long crossing distances or poor nighttime visibility</li>
+        </ul>
+        <p>Depending on site conditions, hardened daylighting should be paired with turn-calming islands, sidewalk extensions, leading pedestrian intervals, raised crossings, protected bike-lane elements, better lighting, and relocated loading zones.</p>
+      </section>
+
+      <section id="evaluation">
+        <p class="section-kicker">EVALUATION PLAN</p>
+        <h2>Measure behavior first, injuries over time.</h2>
+        <ol class="timeline">
+          <li><span>Baseline</span>Record parking compliance, turning speeds, yielding, visibility, and conflict events before installation.</li>
+          <li><span>Installation</span>Document the exact design, protected distance, dates, and complementary treatments.</li>
+          <li><span>90 days</span>Measure obstruction frequency, loading behavior, maintenance, and community feedback.</li>
+          <li><span>1 year</span>Compare conflict indicators and speeds with matched nearby intersections.</li>
+          <li><span>3+ years</span>Analyze injury outcomes using equal observation windows and transparent sensitivity checks.</li>
+        </ol>
+      </section>
+
+      <section id="limitations">
+        <p class="section-kicker">LIMITATIONS</p>
+        <h2>What this project cannot prove</h2>
+        <ul>
+          <li>Police-reported crashes do not capture every conflict or near miss.</li>
+          <li>Crash locations are recorded at the intersection level rather than at a precise approach leg.</li>
+          <li>Pedestrian and traffic exposure denominators are not consistently available.</li>
+          <li>Installation dates and treatment types must be verified before a local before/after claim is made.</li>
+          <li>COVID-era travel changes complicate comparisons involving 2020 and 2021.</li>
+          <li>The simulation simplifies human behavior and should be used for hypothesis exploration, not injury prediction.</li>
+        </ul>
+      </section>
+
+      <section id="references">
+        <p class="section-kicker">REFERENCES</p>
+        <h2>Primary sources</h2>
+        <ol>
+          <li><a href="https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95">NYC Open Data: Motor Vehicle Collisions — Crashes</a>.</li>
+          <li><a href="https://www.nyc.gov/html/dot/downloads/pdf/daylighting-and-street-safety.pdf">NYC DOT. Daylighting and Street Safety: An Analysis</a>, January 2025.</li>
+          <li><a href="https://data.cityofnewyork.us/Transportation/New-York-City-Truck-Routes/jjja-shxy">NYC Open Data: New York City Truck Routes</a>.</li>
+          <li><a href="https://data.cityofnewyork.us/Transportation/Pedestrian-Mobility-Plan-Pedestrian-Demand/fwpa-qxaf">NYC Open Data: Pedestrian Mobility Plan Pedestrian Demand</a>.</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+  <footer><span>NYC Daylighting Lab</span><span>Educational research prototype</span></footer>
+</body>
+</html>

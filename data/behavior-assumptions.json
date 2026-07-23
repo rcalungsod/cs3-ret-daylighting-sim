@@ -1,0 +1,23 @@
+{
+  "purpose": "Transparent educational animation assumptions; not calibrated NYC measurements.",
+  "signalCycleSeconds": 24,
+  "phases": {
+    "avenueGreen": 10,
+    "allRedTransition": 2,
+    "crossStreetGreen": 9,
+    "allRedClearance": 3
+  },
+  "dayNightCycleSeconds": 90,
+  "busDwellFractionOfRouteCycle": 0.14,
+  "parkedCarManeuverFractionOfCycle": 0.22,
+  "pedestrianSpeedMultipliers": {
+    "commuter": 1.0,
+    "jogger": 1.55,
+    "slowWalker": 0.62,
+    "parentWithStroller": 0.72,
+    "phoneUser": 0.75,
+    "dogWalker": 0.82
+  },
+  "rareNoncomplianceRule": "Deterministic scenario event keyed to agent and simulation time; approximately one eligible interval in 97.",
+  "ebikeTravelLaneRule": "A deterministic rare scenario interval; normally the e-bike remains in the bike lane."
+}

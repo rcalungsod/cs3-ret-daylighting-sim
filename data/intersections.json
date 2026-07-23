@@ -1,0 +1,34 @@
+{
+  "coordinate_system": "local educational scene units; 1 unit approximates 1 meter",
+  "locations": [
+    {
+      "id": "scenario-a",
+      "name": "Modeled Intersection A",
+      "treatment": "hardened daylighting",
+      "elements": ["painted curb zone", "planters", "bollards", "no-parking sign"],
+      "real_world_location_claim": false
+    },
+    {
+      "id": "scenario-b",
+      "name": "Modeled Intersection B",
+      "treatment": "sign-only daylighting",
+      "elements": ["painted curb zone", "no-parking sign"],
+      "real_world_location_claim": false
+    },
+    {
+      "id": "scenario-c",
+      "name": "Modeled Intersection C",
+      "treatment": "no mitigation (control)",
+      "elements": ["ordinary curb parking", "no daylighting paint, sign, planter, or bollard"],
+      "real_world_location_claim": false
+    },
+    {
+      "id": "scenario-d",
+      "name": "Modeled Intersection D",
+      "treatment": "no mitigation (control)",
+      "elements": ["ordinary curb parking", "no daylighting paint, sign, planter, or bollard"],
+      "real_world_location_claim": false
+    }
+  ],
+  "paired_design": "Traffic, bicycle, bus, parking, signal, and pedestrian demand are seeded identically across all four sites. C and D are two independently seeded untreated controls, averaged in the comparison table to stabilize the no-mitigation baseline."
+}

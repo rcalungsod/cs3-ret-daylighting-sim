@@ -1,0 +1,18 @@
+{
+  "title": "Daylighting and Street Safety: An Analysis",
+  "publisher": "New York City Department of Transportation",
+  "published": "2025-01",
+  "source": "https://www.nyc.gov/html/dot/downloads/pdf/daylighting-and-street-safety.pdf",
+  "results": {
+    "hardened_daylighting": {
+      "pedestrian_injury_change_per_intersection_year": -0.14,
+      "p_value": 0.01,
+      "interpretation": "Statistically significant association in the published before/after analysis."
+    },
+    "sign_only_daylighting": {
+      "interpretation": "No statistically significant pedestrian-injury effect in the published analysis.",
+      "p_value": 0.96
+    }
+  },
+  "warning": "Published estimates are displayed as benchmarks. They are not used as crash probabilities in the animation."
+}
